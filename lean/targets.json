@@ -24,6 +24,30 @@
           "value": "此题询问有限树的连通零迫多项式的对数凹性是否延伸到恰好含一个圈的有限连通图。"
         }
       },
+      "review": {
+        "boundary_cases": "Unicyclic graphs are nonempty, so the empty set cannot force all vertices. The full vertex set qualifies, counts above the graph order are zero and comparisons at or above that order follow the same zero extension.",
+        "correspondence": {
+          "conclusion": "For each positive degree the square of its coefficient is at least the product of the coefficient one degree below and the coefficient one degree above.",
+          "correspondence": "The target counts the same finite subsets and indexes each comparison from the lower of the three adjacent degrees. Its product inequality therefore has the same orientation and centers.",
+          "definitions": "The initial set must induce a connected graph and must reach the fully colored state through moves by a colored vertex with a unique uncolored neighbor. The coefficient is the count of such sets of the specified size.",
+          "hypotheses": "The graph is finite, simple, undirected and connected and has exactly one simple cycle. The source places no constraint on its order or leaf count within this class.",
+          "reviewer": "site-review-l8gSXHHhWIGTtbqim2poMCLpACl8X0Kj1Sfo1v6dtmc",
+          "scope": "The registered open question is the second sentence only. The formula requested in the first sentence, the extrema in the third sentence and the arbitrary finite graph questions have their own source locations.",
+          "source_statement": "Sanjay Mukherjee and Papi Ray ask in the second sentence of Problem Six dot Two whether the connected zero forcing polynomial of a unicyclic graph is always log concave."
+        },
+        "dependencies": "The target imports Mathlib and defines the legal step and coefficient directly. The original paper provides the definitions and the pinned TrureTuring theorem is cited for its coefficient formula.",
+        "domains": "The finite vertex carrier is arbitrary, the graph is simple, initial colored states are vertex subsets and all coefficients are natural numbers. Positive center degrees correspond to all natural lower indices.",
+        "evidence": {
+          "audit_sha256": "e8065aa527275d85c16e23dcf0473260d85642b6cf2bb7233d1f01678ea68167",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ec2ba652225f07dc3ff48fd903737a19d7c419a840a964a436f88e718a117522"
+        },
+        "nonvacuity": "The three vertex cycle meets the graph premises. Any pair of its vertices induces a connected subgraph and a legal move colors the third vertex.",
+        "preparer": "site-publication-ab5adb8ee61f18dfdd98a7b6a019bce020b94ce8",
+        "reviewer": "site-review-l8gSXHHhWIGTtbqim2poMCLpACl8X0Kj1Sfo1v6dtmc",
+        "source_sha256": "d607794cdd211d3711da067a420e6cde6cb600600b10a72a51b4623e374dd5a7",
+        "target_digest": "ab3b41e1c04979d2f6543cb46446ded18f74b9071f8cbf198bbd4ba920627a14"
+      },
       "source": {
         "authors": [
           "Sanjay Mukherjee",
@@ -35,7 +59,7 @@
         "revision": "ab5adb8ee61f18dfdd98a7b6a019bce020b94ce8",
         "sha256": "d607794cdd211d3711da067a420e6cde6cb600600b10a72a51b4623e374dd5a7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ab3b41e1c04979d2f6543cb46446ded18f74b9071f8cbf198bbd4ba920627a14"
     }
   }

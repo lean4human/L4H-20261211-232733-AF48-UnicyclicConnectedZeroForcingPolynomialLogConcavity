@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-232733-AF48-UnicyclicConnectedZeroForcingPolynomialLogConcavity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite unicyclic graph. For each $k\\ge 0$, let $a_k(G)$ count the $k$-element vertex sets that induce a connected subgraph and can color the entire graph by zero forcing. Its connected zero forcing polynomial is\n$$\nZ_C^G(x)=\\sum_{k=0}^{|V(G)|} a_k(G)x^k .\n$$\nIs $Z_C^G(x)$ log-concave for every such graph? Equivalently, does every such graph satisfy\n$$\na_k(G)^2\\ge a_{k-1}(G)a_{k+1}(G)\n\\qquad \\text{for every integer } k\\ge 1?\n$$",
+          "title": "Log-concavity of the connected zero forcing polynomial of a unicyclic graph",
+          "value": "The question asks whether log-concavity for trees extends to connected graphs with one cycle."
+        },
+        "zh": {
+          "statement": "设 $G$ 是有限单圈图。对每个 $k\\ge 0$，令 $a_k(G)$ 为含有 $k$ 个顶点、诱导连通子图且能通过零迫规则使全图染色的顶点集数目。其连通零迫多项式为\n$$\nZ_C^G(x)=\\sum_{k=0}^{|V(G)|} a_k(G)x^k .\n$$\n每个这样的图的 $Z_C^G(x)$ 是否都具有对数凹性？等价地，每个这样的图是否满足\n$$\na_k(G)^2\\ge a_{k-1}(G)a_{k+1}(G)\n\\qquad \\text{对每个整数 } k\\ge 1?\n$$",
+          "title": "单圈图的连通零迫多项式是否总是对数凹",
+          "value": "此题询问有限树的连通零迫多项式的对数凹性是否延伸到恰好含一个圈的有限连通图。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sanjay Mukherjee",
+          "Papi Ray"
+        ],
+        "locator": "Section Six, Problem Six dot Two, second sentence, printed page twenty-five.",
+        "path": "README.md",
+        "prior_credit": "Sanjay Mukherjee and Papi Ray posed this question. Their paper proves log-concavity for finite trees. The TrureTuring contributors derived a coefficient formula for unicyclic graphs.",
+        "revision": "ab5adb8ee61f18dfdd98a7b6a019bce020b94ce8",
+        "sha256": "d607794cdd211d3711da067a420e6cde6cb600600b10a72a51b4623e374dd5a7"
+      },
+      "state": "preparing",
+      "target_digest": "ab3b41e1c04979d2f6543cb46446ded18f74b9071f8cbf198bbd4ba920627a14"
+    }
+  }
 }

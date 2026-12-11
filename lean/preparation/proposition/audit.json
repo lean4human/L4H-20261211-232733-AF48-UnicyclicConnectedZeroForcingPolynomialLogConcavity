@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A disconnected graph fails the first premise and an acyclic graph fails the next premise.",
+      "clause": "graph-domain",
+      "conclusion": "Every graph satisfying these graph premises is subject to the adjacent coefficient inequality.",
+      "definitions": "A simple graph has symmetric adjacency and no loops, giving the intended undirected simple graph model.",
+      "dependencies": "The finite carrier and graph primitives come from Mathlib and impose no fixed graph order or leaf count.",
+      "hypotheses": "Connectedness is an explicit premise and the immediately following premise imposes existence and uniqueness of a cycle.",
+      "nonvacuity": "The triangle is a finite connected simple graph with one cycle and therefore instantiates the graph premises.",
+      "quantifiers": "The target ranges over each finite vertex carrier and each simple graph on that carrier.",
+      "scope_and_credit": "This graph class is the one named by Mukherjee and Ray in the first two sentences of Problem Six dot Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Changing the starting vertex or reversing direction preserves this edge set. A second cycle with distinct edges violates the premise.",
+      "clause": "one-undirected-cycle",
+      "conclusion": "The common undirected edge set makes the graph have exactly one simple cycle up to orientation and starting vertex.",
+      "definitions": "The cycle predicate picks out simple cycles. An undirected edge set represents the cycle independently of its start and orientation.",
+      "dependencies": "Mathlib supplies graph walks, their simple cycle predicate and their undirected edge sets.",
+      "hypotheses": "The supplied witness must itself be a simple cycle. The equality condition is restricted to other simple cycles.",
+      "nonvacuity": "All simple closed traversals of the triangle use the same three undirected edges, so they give a valid witness.",
+      "quantifiers": "For each admissible graph the target requires one cycle witness and compares it with every closed walk that is a simple cycle.",
+      "scope_and_credit": "The cycle encoding also agrees with the pinned coefficient formula dossier, whose source is the preceding question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An isolated vertex or a vertex with two uncolored neighbors cannot perform this move. Starting fully colored requires zero steps.",
+      "clause": "ordinary-zero-forcing",
+      "conclusion": "The transition models exactly one legal move of the source rule. Its closure in the coefficient definition permits a finite succession of such moves.",
+      "definitions": "A legal step inserts the chosen uncolored neighbor into the colored set. The unique neighbor test is measured before the insertion.",
+      "dependencies": "The transition is defined inside the target using set insertion. Mathlib supplies reflexive transitive closure of a relation.",
+      "hypotheses": "The forcing vertex is colored, the forced vertex is adjacent and uncolored, and every uncolored neighbor of the forcing vertex equals it.",
+      "nonvacuity": "In a triangle with two vertices colored, either colored vertex can force the remaining vertex in one move.",
+      "quantifiers": "For each candidate pair of colored sets the step chooses a colored vertex and an uncolored neighbor, then checks all its neighbors.",
+      "scope_and_credit": "The rule is the ordinary zero forcing rule explained by Mukherjee and Ray in the abstract and in Section One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty initial set cannot force a nonempty graph. The full vertex set contributes once because the graph is connected and zero moves suffice.",
+      "clause": "connected-forcing-coefficients",
+      "conclusion": "The cardinality equals the number of connected zero forcing sets at that degree, counting subsets independently of the choice of forcing sequence.",
+      "definitions": "Qualification means that the subset induces a connected subgraph and that some finite sequence of legal steps colors every vertex.",
+      "dependencies": "Mathlib supplies finite subset enumeration, induced graphs, set coercions and closure. The target defines the counting filter itself.",
+      "hypotheses": "The three filters impose the prescribed size, induced connectivity of the initial subset and reachability of the all colored set.",
+      "nonvacuity": "In the triangle the subsets with two vertices are connected and can force the third vertex.",
+      "quantifiers": "For every natural size the coefficient filters all finite subsets of vertices and counts each qualifying subset once.",
+      "scope_and_credit": "This is the counting definition on printed pages one, two and four, using the empty distinguished subset in the polynomial definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the graph order the full vertex set is the sole qualifying subset. The coefficient at degree zero vanishes on every unicyclic graph.",
+      "clause": "coefficient-range",
+      "conclusion": "Above the graph order the equality of cardinalities in the filter is impossible, so the corresponding coefficient is zero.",
+      "definitions": "The displayed polynomial uses the cardinality of the vertex set as its highest summation degree. The count extends by zero above that degree.",
+      "dependencies": "Finite subset enumeration and cardinality provide the bound. The target compares coefficients directly without requiring a polynomial object.",
+      "hypotheses": "Finiteness ensures no enumeration candidate can have more vertices than the entire carrier.",
+      "nonvacuity": "The triangle has a nonzero top coefficient and its coefficients above degree three vanish, illustrating both ends of the finite range.",
+      "quantifiers": "The coefficient is defined at every natural degree, including zero, the graph order and every larger degree.",
+      "scope_and_credit": "The finite sum matches the polynomial definition on printed page four of the cited second version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first center is degree one and uses the degree zero coefficient. At the top degree or above, a coefficient in the product vanishes.",
+      "clause": "log-concavity",
+      "conclusion": "The Lean product of the lower and upper neighbors is at most the square of the center coefficient, in the same direction as the source.",
+      "definitions": "Log concavity is the comparison of a coefficient squared with the product of its two neighbors, as defined on printed page three.",
+      "dependencies": "Only the target coefficient count and natural arithmetic are used in the inequality. The coefficient formula theorem stays a contextual citation.",
+      "hypotheses": "The coefficients are natural counts and hence nonnegative. The comparison uses the connected unicyclic graph premises already in scope.",
+      "nonvacuity": "The universal degree test applies to admissible examples such as the triangle and includes comparisons involving its actual nonzero coefficients.",
+      "quantifiers": "Each graph satisfying both premises must satisfy the test at every positive center degree. The Lean index begins one below that center.",
+      "scope_and_credit": "The second sentence of Problem Six dot Two asks this positive universal question. Absence of internal zeros has a separate definition in the source.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ec2ba652225f07dc3ff48fd903737a19d7c419a840a964a436f88e718a117522",
+  "repository": "lean4human/L4H-20261211-232733-AF48-UnicyclicConnectedZeroForcingPolynomialLogConcavity",
+  "reviewer_operation": "site-review-l8gSXHHhWIGTtbqim2poMCLpACl8X0Kj1Sfo1v6dtmc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The second sentence of Problem Six dot Two explicitly asks if the polynomial from the preceding sentence is always log concave. Printed pages one and two define the forcing rule and initial induced connectivity. Printed page three defines log concavity and separately defines absence of internal zeros. Printed page four defines the coefficient count and the finite polynomial. The frozen target includes the full finite connected one cycle graph class, the legal moves and reachability test, the subset counts and every adjacent coefficient comparison. The third sentence separately asks about extrema when the graph order and leaf count are fixed.",
+  "source_digest": "d607794cdd211d3711da067a420e6cde6cb600600b10a72a51b4623e374dd5a7",
+  "target_id": "proposition"
+}
